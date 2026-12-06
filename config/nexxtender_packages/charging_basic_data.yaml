@@ -384,7 +384,7 @@ text_sensor:
           id(${charging_basic_id_prefix}_status).publish_state(value_string.c_str());
 
           if (value_string == "Unplugged" && id(g_${charging_basic_id_prefix}_energy) > 0) {
-            ESP_LOGI("http_event", "Unplugged with energy > 0: %d", id(g_${charging_basic_id_prefix}_energy));
+            ESP_LOGI("http_event", "Unplugged with energy > 0: %lu", (unsigned long) id(g_${charging_basic_id_prefix}_energy));
             id(send_charger_event).execute("UnpluggedSession");
             int end_time = id(esptime).now().timestamp;
             int start_time = end_time - id(g_${charging_basic_id_prefix}_seconds);
