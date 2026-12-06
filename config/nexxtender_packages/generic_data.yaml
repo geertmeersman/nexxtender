@@ -220,7 +220,7 @@ text_sensor:
                 id(${device_name}_generic_status).publish_state(std::string("Config Set READY"));
                 ESP_LOGD("I_EVSE_MAX", "%f", id(g_${generic_data_id_prefix}_i_evse_max));
                 ESP_LOGD("CHARGE_MODE", "%d", id(g_${generic_data_id_prefix}_charge_mode));
-                ESP_LOGD("I_MIN", "%d", id(g_${generic_data_id_prefix}_i_min));
+                ESP_LOGD("I_MIN", "%f", id(g_${generic_data_id_prefix}_i_min));
                 id(script_write_config).execute();
                 //id(unblock_ble).execute("Config Set READY");//keep blocked as we need the confirmation
                 return;
@@ -812,7 +812,7 @@ script:
 
                         add_crc_to_data(x, x.length());  // Update CRC
                         logd_x("${device_name}_generic_data with new peak consumption limit", x);
-                        ESP_LOGI("${device_name}_generic_data", "New peak consumption limit: %lluA", new_value);
+                        ESP_LOGI("${device_name}_generic_data", "New peak consumption limit: %dA", new_value);
                         id(g_${generic_data_id_prefix}_cbor_config) = x;
                         id(g_${generic_data_id_prefix}_cbor_config_changed) = true;
 

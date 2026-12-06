@@ -32,8 +32,8 @@ ble_client:
     on_passkey_notification:
       then:
         - logger.log:
-            format: "Enter this passkey on your BLE device: %06d"
-            args: [passkey]
+            format: "Enter this passkey on your BLE device: %06lu"
+            args: ["(unsigned long) passkey"]
     on_passkey_request:
       then:
         - logger.log: "Authenticating with passkey"
